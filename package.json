@@ -1,5 +1,5 @@
 {
-  "name": "@ishan/web-scraper",
+  "name": "@ishani-singal/web-scraper",
   "version": "1.0.0",
   "description": "Shared web-scraping toolkit: Puppeteer/Chromium, Scrapy microservice client, and Gemini Google Search grounding.",
   "main": "src/index.js",
@@ -27,7 +27,8 @@
     "@google/generative-ai": { "optional": true }
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   },
   "license": "MIT"
 }
