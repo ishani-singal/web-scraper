@@ -1,0 +1,33 @@
+{
+  "name": "@ishan/web-scraper",
+  "version": "1.0.0",
+  "description": "Shared web-scraping toolkit: Puppeteer/Chromium, Scrapy microservice client, and Gemini Google Search grounding.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./puppeteer": "./src/puppeteer.js",
+    "./scrapy": "./src/scrapy-client.js",
+    "./grounding": "./src/grounding.js"
+  },
+  "files": [
+    "src/",
+    "scraper/"
+  ],
+  "scripts": {
+    "publish:github": "npm publish"
+  },
+  "peerDependencies": {
+    "@google/generative-ai": ">=0.24.0",
+    "@sparticuz/chromium": ">=131.0.0",
+    "puppeteer-core": ">=24.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@sparticuz/chromium": { "optional": true },
+    "puppeteer-core": { "optional": true },
+    "@google/generative-ai": { "optional": true }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "license": "MIT"
+}
