@@ -9,6 +9,8 @@
 
 const SCRAPY_URL = process.env.SCRAPY_SERVICE_URL || null;
 const SCRAPY_TIMEOUT_MS = 18000; // ms — must be > SCRAPY_TIMEOUT in app.py (15s)
+// add this line
+const SCRAPER_API_KEY = process.env.SCRAPER_API_KEY || null;
 
 /**
  * Fetch a URL's HTML via the Scrapy microservice.
