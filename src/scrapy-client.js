@@ -9,7 +9,6 @@
 
 const SCRAPY_URL = process.env.SCRAPY_SERVICE_URL || null;
 const SCRAPY_TIMEOUT_MS = 18000; // ms — must be > SCRAPY_TIMEOUT in app.py (15s)
-// add this line
 const SCRAPER_API_KEY = process.env.SCRAPER_API_KEY || null;
 
 /**
@@ -25,7 +24,10 @@ async function fetchWithScrapy(url) {
 
     const res = await fetch(`${SCRAPY_URL}/scrape`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(SCRAPER_API_KEY ? { 'X-Scraper-Key': SCRAPER_API_KEY } : {}),
+      },
       body: JSON.stringify({ url }),
       signal: controller.signal,
     });

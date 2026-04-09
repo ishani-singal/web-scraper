@@ -1,6 +1,6 @@
 {
   "name": "@ishani-singal/web-scraper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared web-scraping toolkit: Puppeteer/Chromium, Scrapy microservice client, and Gemini Google Search grounding.",
   "main": "src/index.js",
   "exports": {
