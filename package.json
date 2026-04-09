@@ -1,13 +1,15 @@
 {
   "name": "@ishani-singal/web-scraper",
-  "version": "1.0.1",
-  "description": "Shared web-scraping toolkit: Puppeteer/Chromium, Scrapy microservice client, and Gemini Google Search grounding.",
+  "version": "1.1.0",
+  "description": "Shared web-scraping toolkit: Puppeteer/Chromium, Scrapy microservice client, Gemini Google Search grounding, unified LLM caller, and HTML extraction utilities.",
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
     "./puppeteer": "./src/puppeteer.js",
     "./scrapy": "./src/scrapy-client.js",
-    "./grounding": "./src/grounding.js"
+    "./grounding": "./src/grounding.js",
+    "./llm": "./src/llm.js",
+    "./extract": "./src/extract.js"
   },
   "files": [
     "src/",
@@ -16,15 +18,22 @@
   "scripts": {
     "publish:github": "npm publish"
   },
+  "dependencies": {
+    "turndown": "^7.2.4"
+  },
   "peerDependencies": {
+    "@anthropic-ai/sdk": ">=0.81.0",
     "@google/generative-ai": ">=0.24.0",
     "@sparticuz/chromium": ">=131.0.0",
+    "openai": ">=4.0.0",
     "puppeteer-core": ">=24.0.0"
   },
   "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": { "optional": true },
     "@sparticuz/chromium": { "optional": true },
-    "puppeteer-core": { "optional": true },
-    "@google/generative-ai": { "optional": true }
+    "@google/generative-ai": { "optional": true },
+    "openai": { "optional": true },
+    "puppeteer-core": { "optional": true }
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
